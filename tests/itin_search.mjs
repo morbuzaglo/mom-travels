@@ -1,0 +1,11 @@
+import { chromium } from 'file:///C:/Users/USER/AppData/Local/TerrainLabGmaps/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const ctx = await b.newContext({ viewport: { width: 1300, height: 1000 }, locale: 'he-IL' }); const pg = await ctx.newPage();
+const errs = []; pg.on('pageerror', e => errs.push(e.message));
+await pg.goto('http://127.0.0.1:8791/#/new'); await pg.waitForTimeout(1000);
+await pg.getByRole('button', { name: 'הוספת הפלגה' }).click(); await pg.waitForTimeout(300);
+const seg = pg.locator('.seg').first(); const d = seg.locator('input[type=date]'); await d.nth(0).fill('2025-12-01'); await d.nth(1).fill('2025-12-08');
+await seg.getByRole('button', { name: 'חיפוש המסלול בגוגל' }).click(); console.log('no ship:', await seg.locator('.small').last().textContent());
+await seg.locator('input[type=search]').fill('World Europa'); await seg.locator('.shiplist >> text=MSC World Europa').first().click();
+const [pop] = await Promise.all([ctx.waitForEvent('page'), seg.getByRole('button', { name: 'חיפוש המסלול בגוגל' }).click()]);
+console.log(decodeURIComponent(pop.url()), JSON.stringify(errs)); await b.close();
