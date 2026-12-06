@@ -1,0 +1,17 @@
+import { chromium } from 'file:///C:/Users/USER/AppData/Local/TerrainLabGmaps/node_modules/playwright-core/index.mjs';
+import fs from 'fs';
+const txt = fs.readFileSync(new URL('./itin_sample.txt', import.meta.url), 'utf8');
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const pg = await (await b.newContext({ viewport: { width: 1300, height: 1000 }, locale: 'he-IL' })).newPage();
+const errs = []; pg.on('pageerror', e => errs.push(e.message));
+await pg.goto('http://127.0.0.1:8791/#/new'); await pg.waitForTimeout(1200);
+await pg.getByRole('button', { name: 'הוספת הפלגה' }).click(); await pg.waitForTimeout(400);
+const seg = pg.locator('.seg').filter({ has: pg.locator('textarea') }).first();
+const dates = seg.locator('input[type=date]'); await dates.nth(0).fill('2025-12-01'); await dates.nth(1).fill('2025-12-08');
+await seg.locator('textarea').fill(txt);
+await seg.getByRole('button', { name: 'קריאת המסלול' }).click(); await pg.waitForTimeout(500);
+console.log('msg:', await seg.locator('.small').last().textContent());
+console.log('embark:', await seg.locator('input[id^=emb-]').inputValue(), 'disembark:', await seg.locator('input[id^=dis-]').inputValue());
+const rows = await seg.locator('input[placeholder="שם הנמל"]').evaluateAll(a => a.map(i => i.value)); console.log('ports:', rows.join(' | '));
+await seg.scrollIntoViewIfNeeded(); await pg.screenshot({ path: '_local/itin1.png' });
+console.log(JSON.stringify(errs)); await b.close();

@@ -1,0 +1,16 @@
+Day 1 - Monday - Dec 1, 2025
+Civitavecchia (Rome), Italy Depart: 18:00:00
+Day 2 - Tuesday - Dec 2, 2025
+Messina, Italy Arrive: 12:00:00 Depart: 20:00:00
+Day 3 - Wednesday - Dec 3, 2025
+Valletta, Malta Arrive: 09:00:00 Depart: 17:00:00
+Day 4 - Thursday - Dec 4, 2025
+At Sea
+Day 5 - Friday - Dec 5, 2025
+Barcelona, Spain Arrive: 08:00:00 Depart: 18:00:00
+Day 6 - Saturday - Dec 6, 2025
+Marseille, France Arrive: 08:00:00 Depart: 18:00:00
+Day 7 - Sunday - Dec 7, 2025
+Genoa, Italy Arrive: 08:00:00 Depart: 18:00:00
+Day 8 - Monday - Dec 8, 2025
+Civitavecchia (Rome), Italy Arrive: 07:00:00
