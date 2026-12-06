@@ -129,9 +129,15 @@ function segmentEditor(p, seg, onChange, onRemove) {
     // itinerary from pasted text: nothing is guessed, the result stays editable above
     const paste = h('textarea', { rows: 6, dir: 'auto', placeholder: 'הדביקו כאן את מסלול ההפלגה כפי שהוא מופיע באתר חברת השייט, בכרטיס או באפליקציה. למשל: Day 2 - Dec 2, 2025 / Messina Arrive 12:00 Depart 20:00', style: { width: '100%' } });
     const msg = h('div', { class: 'small', style: { margin: '6px 0' } });
-    const q = encodeURIComponent(`${seg.ship ? seg.ship.name : ''} ${seg.dateFrom || ''} ${seg.dateTo || ''} itinerary day by day`.trim());
+    const searchUrl = () => {
+      const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const f = seg.dateFrom ? new Date(seg.dateFrom + 'T00:00:00') : null, t = seg.dateTo ? new Date(seg.dateTo + 'T00:00:00') : null;
+      const nights = f && t ? Math.round((t - f) / 864e5) : 0;
+      const parts = [seg.ship.name, nights > 0 ? `${nights} night` : '', 'cruise itinerary', f ? `departing ${MON[f.getMonth()]} ${f.getDate()} ${f.getFullYear()}` : '', seg.embark ? `from ${(findPlace(seg.embark).find(x => x.he === seg.embark) || {}).en || ''}` : '', 'day by day ports'];
+      return 'https://www.google.com/search?q=' + encodeURIComponent(parts.filter(Boolean).join(' '));
+    };
     box.append(h('div', { class: 'notice' }, h('b', {}, 'מסלול אוטומטי מטקסט'), h('div', { class: 'small' }, 'חפשו את ההפלגה (הכפתור פותח חיפוש בגוגל), העתיקו את רשימת הימים והנמלים, הדביקו כאן ולחצו "קריאת המסלול". העצירות ייכנסו לרשימה למעלה וניתן לתקן כל אחת.'),
-      h('div', { class: 'row', style: { margin: '6px 0' } }, h('a', { class: 'btn sm', target: '_blank', rel: 'noopener', href: 'https://www.google.com/search?q=' + q }, 'חיפוש המסלול בגוגל')), paste,
+      h('div', { class: 'row', style: { margin: '6px 0' } }, h('button', { class: 'btn sm', type: 'button', onclick: () => { if (!seg.ship) { msg.textContent = 'קודם בחרו ספינה (למעלה) ותאריכי הפלגה, ואז החיפוש יכלול אותם.'; return; } if (!seg.dateFrom) { msg.textContent = 'קודם הזינו תאריך יציאה.'; return; } window.open(searchUrl(), '_blank', 'noopener'); } }, 'חיפוש המסלול בגוגל')), paste,
       h('button', { class: 'btn sm primary', type: 'button', onclick: () => {
         const yr = +(seg.dateFrom || '').slice(0, 4) || new Date().getFullYear();
         const r = parseItinerary(paste.value, { year: yr, dateFrom: seg.dateFrom, dateTo: seg.dateTo });
