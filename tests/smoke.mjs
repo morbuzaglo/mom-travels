@@ -1,7 +1,7 @@
 // Quick look: start screen, demo trip, editor. node tests/smoke.mjs [url]
 import { chromium } from '../../../../AppData/Local/TerrainLabGmaps/node_modules/playwright-core/index.mjs';
 import { fileURLToPath } from 'url'; import fs from 'fs';
-const BASE = process.argv[2] || 'http://127.0.0.1:8791/';
+const BASE = process.argv[2] || 'https://morbuzaglo.github.io/mom-travels/';
 const out = fileURLToPath(new URL('../_local/', import.meta.url)); fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ channel: 'chrome', headless: true });
 const ctx = await b.newContext({ viewport: { width: 1500, height: 900 }, locale: 'he-IL' }); const pg = await ctx.newPage();
