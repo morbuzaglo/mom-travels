@@ -1,0 +1,829 @@
+{
+ "note": "Only facts printed on the cited official page. null = not stated there (not guessed). Lengths are as printed (feet). Capacity basis is as printed. Years: 'year_built' is what the page labels as built; entry-into-service year is a separate field and stays null until a source states it.",
+ "verified_on": "2026-12-06",
+ "ships": {
+  "Norwegian Aqua": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-aqua",
+   "class": null,
+   "class_hint": "page calls it an upgrade of the 'Prima Plus' series",
+   "year_built": 2025,
+   "entered_service_year": null,
+   "gross_tonnage": null,
+   "capacity": 3565,
+   "capacity_basis": "double occupancy",
+   "crew": 1597,
+   "facilities": [
+    "Aqua Slidecoaster (described as the first hybrid roller coaster / water slide at sea)",
+    "Aqua Game Zone",
+    "Glow Court (LED-floor sports court)",
+    "Revolution: A Celebration of Prince (show)",
+    "The Aqua Park",
+    "The Haven",
+    "Mandara Spa",
+    "Ocean Boulevard"
+   ],
+   "length_printed": 322,
+   "length_note": "the NCL Hebrew page labels this number 'feet' but it looks like metres; not published until confirmed",
+   "year_renovated": null
+  },
+  "Norwegian Prima": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-prima",
+   "class": null,
+   "class_hint": "page: first ship of the class that bears its name",
+   "year_built": 2022,
+   "entered_service_year": null,
+   "gross_tonnage": null,
+   "capacity": 3195,
+   "capacity_basis": "double occupancy",
+   "crew": 1506,
+   "facilities": [
+    "The Haven (incl. a three-bedroom Haven suite)",
+    "Mandara Spa with Thermal Suite",
+    "Ocean Boulevard",
+    "Infinity Beach",
+    "Indulge outdoor lounge",
+    "Prima Speedway",
+    "Onda by Scarpetta",
+    "Palomar",
+    "Vibe Beach Club",
+    "Tee Time Mini Golf"
+   ],
+   "length_printed": 294,
+   "length_note": "the NCL Hebrew page labels this number 'feet' but it looks like metres; not published until confirmed",
+   "year_renovated": null
+  },
+  "Norwegian Bliss": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-bliss",
+   "class": null,
+   "year_built": 2018,
+   "year_renovated": 2025,
+   "entered_service_year": null,
+   "gross_tonnage": null,
+   "capacity": 4010,
+   "capacity_basis": "double occupancy",
+   "crew": 1716,
+   "facilities": [
+    "Observation Lounge (180-degree views)",
+    "The Waterfront (promenade)",
+    "Bliss Speedway (two-level racetrack)",
+    "Horizon Lounge",
+    "Cagney's Steakhouse",
+    "La Cucina",
+    "The Choir of Man (show)",
+    "Mandara Spa"
+   ],
+   "length_printed": 333,
+   "length_note": "the NCL Hebrew page labels this number 'feet' but it looks like metres; not published until confirmed"
+  },
+  "MSC Armonia": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-armonia",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 275,
+   "gross_tonnage": 65542,
+   "capacity": 2658,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 742,
+   "facilities": [
+    "Il Girasole",
+    "La Pergola",
+    "Surf & Turf",
+    "La Brasserie",
+    "The White Lion Pub",
+    "Bar del Duomo"
+   ]
+  },
+  "MSC Bellissima": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-bellissima",
+   "class": "Meraviglia Class",
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 316,
+   "gross_tonnage": 171598,
+   "capacity": 5654,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1596,
+   "facilities": [
+    "Galleria Bellissima",
+    "The London Theatre",
+    "Carousel Productions at Sea",
+    "Atmosphere pool",
+    "MSC Aurea Spa",
+    "MSC Yacht Club"
+   ]
+  },
+  "MSC Divina": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-divina",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 333,
+   "gross_tonnage": 139072,
+   "capacity": 4345,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1388,
+   "facilities": [
+    "Villa Rossa",
+    "The Black Crab",
+    "Butcher's Cut",
+    "Galaxy Kaito restaurant",
+    "Black and white lounge"
+   ]
+  },
+  "MSC Euribia": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-euribia",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 331,
+   "gross_tonnage": 184011,
+   "capacity": 6334,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1704,
+   "facilities": [
+    "MSC Euribia Pools",
+    "Galleria Euribia",
+    "MSC Yacht Club"
+   ]
+  },
+  "MSC Fantasia": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-fantasia",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 333,
+   "gross_tonnage": 137936,
+   "capacity": 4363,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1370,
+   "facilities": [
+    "La Cantina Toscana",
+    "Red Velvet Restaurant",
+    "L'Etoile Restaurant",
+    "Zanzibar buffet restaurant",
+    "Sports Bar"
+   ]
+  },
+  "MSC Grandiosa": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-grandiosa",
+   "class": "Meraviglia Class",
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 331,
+   "gross_tonnage": 181541,
+   "capacity": 6334,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1704,
+   "facilities": [
+    "Galleria Grandiosa",
+    "Carousel Productions at Sea",
+    "The Théâtre La Comédie",
+    "Atmosphere pool",
+    "MSC Aurea Spa",
+    "MSC Yacht Club"
+   ]
+  },
+  "MSC Lirica": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-lirica",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 275,
+   "gross_tonnage": 65591,
+   "capacity": 2658,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 742,
+   "facilities": [
+    "La Pergola",
+    "L'Ippocampo Restaurant",
+    "Kaito Sushi Bar",
+    "The Beverly Hills Bar"
+   ]
+  },
+  "MSC Magnifica": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-magnifica",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 294,
+   "gross_tonnage": 95128,
+   "capacity": 3223,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1038,
+   "facilities": [
+    "Quattro Venti Restaurant",
+    "Oriental Plaza",
+    "L'Ametista Lounge",
+    "L'Olimpiade Sporting Bar",
+    "Ruby Bar"
+   ]
+  },
+  "MSC Meraviglia": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-meraviglia",
+   "class": "Meraviglia Class",
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 316,
+   "gross_tonnage": 171598,
+   "capacity": 5714,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1536,
+   "facilities": [
+    "Galleria Meraviglia",
+    "Horizon pool",
+    "The Broadway Theatre",
+    "Carousel Productions at Sea",
+    "MSC Aurea Spa",
+    "MSC Yacht Club"
+   ]
+  },
+  "MSC Musica": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-musica",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 294,
+   "gross_tonnage": 92409,
+   "capacity": 3223,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1014,
+   "facilities": [
+    "MSC Yacht Club"
+   ]
+  },
+  "MSC Opera": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-opera",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 275,
+   "gross_tonnage": 65591,
+   "capacity": 2658,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 742,
+   "facilities": [
+    "La Caravella Restaurant",
+    "L'Approdo Restaurant",
+    "Cotton Club",
+    "La Cabala Piano Bar"
+   ]
+  },
+  "MSC Orchestra": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-orchestra",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 294,
+   "gross_tonnage": 92409,
+   "capacity": 3223,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1054,
+   "facilities": [
+    "MSC Yacht Club"
+   ]
+  },
+  "MSC Poesia": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-poesia",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 294,
+   "gross_tonnage": 92627,
+   "capacity": 3223,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1039,
+   "facilities": [
+    "Butcher's Cut",
+    "Il Palladio Ristorante",
+    "Kaito Sushi Bar",
+    "Pigalle Lounge"
+   ]
+  },
+  "MSC Preziosa": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-preziosa",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 333,
+   "gross_tonnage": 139072,
+   "capacity": 4345,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1388,
+   "facilities": [
+    "MSC Yacht Club",
+    "MSC Aurea Spa"
+   ]
+  },
+  "MSC Seascape": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-seascape",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 339,
+   "gross_tonnage": 170412,
+   "capacity": 5877,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1648,
+   "facilities": [
+    "The Marina Pool",
+    "ROBOTRON",
+    "MSC Aurea Spa"
+   ]
+  },
+  "MSC Seashore": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-seashore",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 339,
+   "gross_tonnage": 170412,
+   "capacity": 5877,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1648,
+   "facilities": [
+    "The Long Island Pool",
+    "MSC Aurea Spa",
+    "MSC Yacht Club"
+   ]
+  },
+  "MSC Seaside": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-seaside",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 323,
+   "gross_tonnage": 153516,
+   "capacity": 5334,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1508,
+   "facilities": [
+    "Waterfront Boardwalk",
+    "Miami Beach Pool",
+    "South Beach Pool",
+    "Four decks atrium",
+    "MSC Yacht Club",
+    "MSC Aurea Spa"
+   ]
+  },
+  "MSC Seaview": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-seaview",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 323,
+   "gross_tonnage": 153516,
+   "capacity": 5329,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1513,
+   "facilities": [
+    "Sunset Beach Pool",
+    "Panorama Pool",
+    "Waterfront Boardwalk",
+    "Four decks atrium",
+    "MSC Yacht Club",
+    "MSC Aurea Spa"
+   ]
+  },
+  "MSC Sinfonia": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-sinfonia",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 275,
+   "gross_tonnage": 65542,
+   "capacity": 2658,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 742,
+   "facilities": [
+    "La Terrazza Buffet",
+    "Il Covo Restaurant",
+    "Buddha Bar",
+    "Manhattan Bar"
+   ]
+  },
+  "MSC Splendida": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-splendida",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 333,
+   "gross_tonnage": 137936,
+   "capacity": 4363,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1370,
+   "facilities": [
+    "MSC Yacht Club"
+   ]
+  },
+  "MSC Virtuosa": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-virtuosa",
+   "class": "Meraviglia Class",
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 331,
+   "gross_tonnage": 181541,
+   "capacity": 6334,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 1704,
+   "facilities": [
+    "MSC Starship Club",
+    "Galleria Virtuosa",
+    "Carousel Productions at Sea",
+    "MSC Yacht Club"
+   ]
+  },
+  "MSC World America": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-world-america",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 333,
+   "gross_tonnage": 216638,
+   "capacity": 6764,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 2138,
+   "facilities": [
+    "All-Stars Sports Bar",
+    "Masters of The Sea",
+    "The Loft - Comedy & Live Music",
+    "Panorama Lounge"
+   ]
+  },
+  "MSC World Asia": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-world-asia",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 333,
+   "gross_tonnage": null,
+   "capacity": 6758,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 2138,
+   "facilities": [
+    "Pan-Asian Street Bar",
+    "The Terraces bar & lounge",
+    "Sky Box Bar",
+    "Venchi Chocogelateria"
+   ]
+  },
+  "MSC World Atlantic": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-world-atlantic",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 333,
+   "gross_tonnage": null,
+   "capacity": 6758,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 2138,
+   "facilities": [
+    "Viva la Musica",
+    "MSC Signature Casino",
+    "Masters of The Sea",
+    "Panorama Lounge"
+   ]
+  },
+  "MSC World Europa": {
+   "line": "MSC",
+   "source": "https://www.msccruises.com/int/our-cruises/ships/msc-world-europa",
+   "class": null,
+   "year_built": null,
+   "entered_service_year": null,
+   "length_m": 333,
+   "gross_tonnage": 215863,
+   "capacity": 6762,
+   "capacity_basis": null,
+   "capacity_basis_note": "page says 'Number of passengers' without a basis",
+   "crew": 2138,
+   "facilities": [
+    "Elixir - Mixology Bar",
+    "Raj Polo Tea House",
+    "Masters of The Sea",
+    "Botanic Garden",
+    "Zen Pool Bar"
+   ]
+  },
+  "Norwegian Breakaway": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-breakaway",
+   "year_built": 2013,
+   "entered_service_year": null,
+   "capacity": 3903,
+   "capacity_basis": "double occupancy",
+   "crew": 1657,
+   "length_printed": 326,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2025,
+   "facilities": [
+    "Syd Norman's Pour House",
+    "The Waterfront"
+   ],
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Dawn": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-dawn",
+   "year_built": 2002,
+   "entered_service_year": null,
+   "capacity": 2290,
+   "capacity_basis": "double occupancy",
+   "crew": 1032,
+   "length_printed": 294,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2024,
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Encore": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-encore",
+   "year_built": 2019,
+   "entered_service_year": null,
+   "capacity": 3958,
+   "capacity_basis": "double occupancy",
+   "crew": 1735,
+   "length_printed": 333,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2024,
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Epic": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-epic",
+   "year_built": 2010,
+   "entered_service_year": null,
+   "capacity": 4070,
+   "capacity_basis": "double occupancy",
+   "crew": 1724,
+   "length_printed": 329,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2025,
+   "facilities": [
+    "The Haven"
+   ],
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Escape": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-escape",
+   "year_built": 2015,
+   "entered_service_year": null,
+   "capacity": 4218,
+   "capacity_basis": "double occupancy",
+   "crew": 1733,
+   "length_printed": 1069,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2022,
+   "facilities": [
+    "The Choir of Man"
+   ],
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Gem": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-gem",
+   "year_built": 2007,
+   "entered_service_year": null,
+   "capacity": 2388,
+   "capacity_basis": "double occupancy",
+   "crew": 1070,
+   "length_printed": 294,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2026,
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Getaway": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-getaway",
+   "year_built": 2014,
+   "entered_service_year": null,
+   "capacity": 3903,
+   "capacity_basis": "double occupancy",
+   "crew": 1646,
+   "length_printed": 326,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2024,
+   "facilities": [
+    "The Waterfront"
+   ],
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Jade": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-jade",
+   "year_built": 2006,
+   "entered_service_year": null,
+   "capacity": 2352,
+   "capacity_basis": "double occupancy",
+   "crew": 1037,
+   "length_printed": 294,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2026,
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Jewel": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-jewel",
+   "year_built": 2005,
+   "entered_service_year": null,
+   "capacity": 2368,
+   "capacity_basis": "double occupancy",
+   "crew": 1069,
+   "length_printed": 294,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2025,
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Joy": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-joy",
+   "year_built": 2017,
+   "entered_service_year": null,
+   "capacity": 3776,
+   "capacity_basis": "double occupancy",
+   "crew": 1821,
+   "length_printed": 1094,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2024,
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Luna": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-luna",
+   "year_built": 2026,
+   "entered_service_year": null,
+   "capacity": 3565,
+   "capacity_basis": "double occupancy",
+   "crew": 1597,
+   "length_printed": 322,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "facilities": [
+    "ELTON: A Celebration of Elton John (show)"
+   ],
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Pearl": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-pearl",
+   "year_built": 2006,
+   "entered_service_year": null,
+   "capacity": 2344,
+   "capacity_basis": "double occupancy",
+   "crew": 1072,
+   "length_printed": 294,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2025,
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Spirit": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-spirit",
+   "year_built": 1998,
+   "entered_service_year": null,
+   "capacity": 1972,
+   "capacity_basis": "double occupancy",
+   "crew": 904,
+   "length_printed": 880,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2022,
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Star": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-star",
+   "year_built": 2001,
+   "entered_service_year": null,
+   "capacity": 2298,
+   "capacity_basis": "double occupancy",
+   "crew": 1031,
+   "length_printed": 294,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2021,
+   "facilities": [
+    "Spice H2O"
+   ],
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Sun": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-sun",
+   "year_built": 2001,
+   "entered_service_year": null,
+   "capacity": 1878,
+   "capacity_basis": "double occupancy",
+   "crew": 906,
+   "length_printed": 258,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2024,
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Viva": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-viva",
+   "year_built": 2023,
+   "entered_service_year": null,
+   "capacity": 3195,
+   "capacity_basis": "double occupancy",
+   "crew": 1506,
+   "length_printed": 965,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Pride of America": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/pride-of-america",
+   "year_built": 2005,
+   "entered_service_year": null,
+   "capacity": 2180,
+   "capacity_basis": "double occupancy",
+   "crew": 927,
+   "length_printed": 280,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "year_renovated": 2025,
+   "class": null,
+   "gross_tonnage": null
+  },
+  "Norwegian Bella": {
+   "line": "NCL",
+   "source": "https://www.ncl.com/il/he/cruise-ships/norwegian-bella",
+   "year_built": 2028,
+   "entered_service_year": null,
+   "capacity": 3921,
+   "capacity_basis": "double occupancy",
+   "crew": 1757,
+   "length_printed": 1129,
+   "length_note": "page prints the unit as 'feet' but the values are inconsistent (e.g. 322 vs 1069); not published until confirmed",
+   "class": null,
+   "gross_tonnage": null
+  }
+ },
+ "verified_on_msc": "2026-12-06",
+ "verified_on_ncl": "2026-12-06"
+}

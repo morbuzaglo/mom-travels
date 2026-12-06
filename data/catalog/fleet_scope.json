@@ -1,0 +1,475 @@
+{
+ "checked_on": "2026-12-06",
+ "note": "Scope = the ships each cruise line lists on its own official fleet page. 'status' is my reading unless the page says it. Specs (class year, length, tonnage, capacity, facilities) are NOT filled yet; every spec field is null until verified from an official ship page or fact sheet.",
+ "lines": {
+  "NCL": {
+   "name": "Norwegian Cruise Line",
+   "source": "https://www.ncl.com/cruise-ships (fetched as the Israel/Hebrew locale page)",
+   "page_has_status_split": false,
+   "ships": [
+    {
+     "name": "Norwegian Aqua",
+     "status": "in_service",
+     "card_year": 2025
+    },
+    {
+     "name": "Norwegian Bliss",
+     "status": "in_service",
+     "card_year": 2018
+    },
+    {
+     "name": "Norwegian Breakaway",
+     "status": "in_service",
+     "card_year": 2013
+    },
+    {
+     "name": "Norwegian Dawn",
+     "status": "in_service",
+     "card_year": 2002
+    },
+    {
+     "name": "Norwegian Encore",
+     "status": "in_service",
+     "card_year": 2019
+    },
+    {
+     "name": "Norwegian Epic",
+     "status": "in_service",
+     "card_year": 2010
+    },
+    {
+     "name": "Norwegian Escape",
+     "status": "in_service",
+     "card_year": 2015
+    },
+    {
+     "name": "Norwegian Gem",
+     "status": "in_service",
+     "card_year": 2007
+    },
+    {
+     "name": "Norwegian Getaway",
+     "status": "in_service",
+     "card_year": 2014
+    },
+    {
+     "name": "Norwegian Jade",
+     "status": "in_service",
+     "card_year": 2006
+    },
+    {
+     "name": "Norwegian Jewel",
+     "status": "in_service",
+     "card_year": 2005
+    },
+    {
+     "name": "Norwegian Joy",
+     "status": "in_service",
+     "card_year": 2017
+    },
+    {
+     "name": "Norwegian Luna",
+     "status": "in_service",
+     "card_year": 2026
+    },
+    {
+     "name": "Norwegian Pearl",
+     "status": "in_service",
+     "card_year": 2006
+    },
+    {
+     "name": "Norwegian Prima",
+     "status": "in_service",
+     "card_year": 2022
+    },
+    {
+     "name": "Norwegian Spirit",
+     "status": "in_service",
+     "card_year": 1998
+    },
+    {
+     "name": "Norwegian Star",
+     "status": "in_service",
+     "card_year": 2001
+    },
+    {
+     "name": "Norwegian Sun",
+     "status": "in_service",
+     "card_year": 2001
+    },
+    {
+     "name": "Norwegian Viva",
+     "status": "in_service",
+     "card_year": 2023
+    },
+    {
+     "name": "Pride of America",
+     "status": "in_service",
+     "card_year": 2005
+    },
+    {
+     "name": "Norwegian Aura",
+     "status": "announced",
+     "card_year": 2027
+    },
+    {
+     "name": "Norwegian Bella",
+     "status": "announced",
+     "card_year": 2028
+    }
+   ],
+   "url_pattern": "https://www.ncl.com/cruise-ships/<slug>  (English pattern NOT verified; verified pattern is https://www.ncl.com/il/he/cruise-ships/<slug>)",
+   "classes_shown_on_page": {
+    "Prima Plus Class": [
+     "Norwegian Aqua",
+     "Norwegian Luna",
+     "Norwegian Aura"
+    ],
+    "Prima Class": [
+     "Norwegian Prima",
+     "Norwegian Viva"
+    ],
+    "Breakaway Plus Class": [
+     "Norwegian Encore",
+     "Norwegian Bliss",
+     "Norwegian Joy",
+     "Norwegian Escape"
+    ],
+    "Breakaway Class": [
+     "Norwegian Breakaway",
+     "Norwegian Getaway"
+    ],
+    "Jewel Class": [
+     "Norwegian Gem",
+     "Norwegian Pearl",
+     "Norwegian Jade",
+     "Norwegian Jewel"
+    ],
+    "Dawn Class": [
+     "Norwegian Dawn",
+     "Norwegian Star"
+    ],
+    "Sun Class": [
+     "Norwegian Sun"
+    ],
+    "Individual class": [
+     "Norwegian Epic",
+     "Pride of America",
+     "Norwegian Spirit"
+    ]
+   },
+   "class_source": "https://www.ncl.com/il/he/newsroom/our-fleet/ (NCL newsroom, read 2026-12-06; the page says 21 vessels, dated 2020 in its footer)",
+   "note_sky": "The newsroom fleet page also lists Norwegian Sky (Sun Class), which is NOT on the main cruise-ships page. Not included in the catalog; to be confirmed."
+  },
+  "RCI": {
+   "name": "Royal Caribbean International",
+   "source": "https://www.royalcaribbean.com/cruise-ships",
+   "page_has_status_split": false,
+   "classes_shown_on_page": {
+    "Icon Class": [
+     "Icon of the Seas",
+     "Legend of the Seas",
+     "Star of the Seas",
+     "Hero of the Seas"
+    ],
+    "Oasis Class": [
+     "Allure of the Seas",
+     "Harmony of the Seas",
+     "Symphony of the Seas",
+     "Oasis of the Seas",
+     "Utopia of the Seas",
+     "Wonder of the Seas"
+    ],
+    "described_only": {
+     "Anthem of the Seas": "Quantum Class",
+     "Spectrum of the Seas": "Quantum Ultra Class",
+     "Freedom of the Seas": "Freedom Class"
+    }
+   },
+   "ships": [
+    {
+     "name": "Adventure of the Seas",
+     "status": "in_service",
+     "note": "page text spells it 'Adventures of the Seas'; link slug is adventure-of-the-seas. Official spelling to confirm on the ship page"
+    },
+    {
+     "name": "Allure of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Anthem of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Brilliance of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Enchantment of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Explorer of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Freedom of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Grandeur of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Harmony of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Icon of the Seas",
+     "status": "in_service",
+     "note": "page: New 2025"
+    },
+    {
+     "name": "Independence of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Jewel of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Legend of the Seas",
+     "status": "in_service",
+     "note": "page: now sailing"
+    },
+    {
+     "name": "Liberty of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Mariner of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Navigator of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Oasis of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Odyssey of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Ovation of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Quantum of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Radiance of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Rhapsody of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Serenade of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Spectrum of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Star of the Seas",
+     "status": "unverified",
+     "note": "page: New 2026, 2027 home base. Whether it already carries guests must be checked"
+    },
+    {
+     "name": "Symphony of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Utopia of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Vision of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Voyager of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Wonder of the Seas",
+     "status": "in_service"
+    },
+    {
+     "name": "Hero of the Seas",
+     "status": "announced",
+     "note": "page: starting September 2027"
+    }
+   ],
+   "url_pattern": "https://www.royalcaribbean.com/cruise-ships/<slug>",
+   "class_source": "https://www.royalcaribbean.com/cruise-ships (Icon and Oasis sections; Quantum/Quantum Ultra/Freedom as described in the page text)"
+  },
+  "MSC": {
+   "name": "MSC Cruises",
+   "source": "https://www.msccruises.com/int/our-cruises/ships (read in a browser; automated fetch returns HTTP 401)",
+   "page_has_status_split": false,
+   "page_lists": 25,
+   "ships": [
+    {
+     "name": "MSC Armonia",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Bellissima",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Divina",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Euribia",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Fantasia",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Grandiosa",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Lirica",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Magnifica",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Meraviglia",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Musica",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Opera",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Orchestra",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Poesia",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Preziosa",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Seascape",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Seashore",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Seaside",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Seaview",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Sinfonia",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Splendida",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC Virtuosa",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC World America",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC World Europa",
+     "status": "in_service"
+    },
+    {
+     "name": "MSC World Asia",
+     "status": "unverified",
+     "note": "secondary source (MSC careers page via search): due 2026, homeport Barcelona from Dec 2026"
+    },
+    {
+     "name": "MSC World Atlantic",
+     "status": "announced",
+     "note": "secondary source: slated for winter 2027-2028 Caribbean"
+    }
+   ],
+   "classes_secondary_source": {
+    "World Class": [
+     "MSC World Europa",
+     "MSC World America",
+     "MSC World Asia",
+     "MSC World Atlantic"
+    ],
+    "Seaside Class": [
+     "MSC Seaside",
+     "MSC Seaview",
+     "MSC Seashore",
+     "MSC Seascape"
+    ],
+    "Meraviglia Class": [
+     "MSC Meraviglia",
+     "MSC Bellissima",
+     "MSC Grandiosa",
+     "MSC Virtuosa",
+     "MSC Euribia"
+    ],
+    "Fantasia Class": [
+     "MSC Fantasia",
+     "MSC Splendida",
+     "MSC Divina",
+     "MSC Preziosa"
+    ],
+    "Musica Class": [
+     "MSC Musica",
+     "MSC Orchestra",
+     "MSC Poesia",
+     "MSC Magnifica"
+    ],
+    "Lirica Class": [
+     "MSC Armonia",
+     "MSC Sinfonia",
+     "MSC Lirica",
+     "MSC Opera"
+    ]
+   },
+   "excluded": "Explora Journeys ships (separate brand listed on the MSC page)",
+   "class_source": "secondary: MSC careers page via search (not an official ship page); Meraviglia Class printed on the official pages of Bellissima, Grandiosa, Meraviglia, Virtuosa"
+  }
+ }
+}

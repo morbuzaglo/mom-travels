@@ -1,0 +1,90 @@
+{
+ "night_flight_1.jpg": {
+  "takenLocal": "2026-03-04T23:30:00",
+  "tzOffset": "+02:00",
+  "lat": null,
+  "lon": null,
+  "w": 1600,
+  "h": 1067
+ },
+ "night_flight_2.jpg": {
+  "takenLocal": "2026-03-05T00:40:00",
+  "tzOffset": "+02:00",
+  "lat": null,
+  "lon": null,
+  "w": 1600,
+  "h": 1067
+ },
+ "rome_1.heic": {
+  "takenLocal": "2026-03-05T11:20:00",
+  "tzOffset": "+01:00",
+  "lat": 41.9028,
+  "lon": 12.4964,
+  "w": 1600,
+  "h": 1200
+ },
+ "rome_2.heic": {
+  "takenLocal": "2026-03-05T13:05:00",
+  "tzOffset": "+01:00",
+  "lat": 41.8902,
+  "lon": 12.4922,
+  "w": 1200,
+  "h": 1600
+ },
+ "boarding.jpg": {
+  "takenLocal": "2026-03-05T17:15:00",
+  "tzOffset": "+01:00",
+  "lat": 42.0924,
+  "lon": 11.796,
+  "w": 1600,
+  "h": 1067
+ },
+ "at_sea_gps.jpg": {
+  "takenLocal": "2026-03-06T10:30:00",
+  "tzOffset": "+01:00",
+  "lat": 40.75,
+  "lon": 14.15,
+  "w": 1600,
+  "h": 1067
+ },
+ "at_sea_nogps.jpg": {
+  "takenLocal": "2026-03-06T16:45:00",
+  "tzOffset": "+01:00",
+  "lat": null,
+  "lon": null,
+  "w": 1067,
+  "h": 1600
+ },
+ "naples.jpg": {
+  "takenLocal": "2026-03-07T09:50:00",
+  "tzOffset": "+01:00",
+  "lat": 40.8518,
+  "lon": 14.2681,
+  "w": 1600,
+  "h": 1067
+ },
+ "rotated_phone.jpg": {
+  "takenLocal": "2026-03-07T12:10:00",
+  "tzOffset": "+01:00",
+  "lat": 40.853,
+  "lon": 14.27,
+  "w": 1067,
+  "h": 1600
+ },
+ "no_exif_date.jpg": {
+  "takenLocal": null,
+  "tzOffset": null,
+  "lat": null,
+  "lon": null,
+  "w": 1200,
+  "h": 900
+ },
+ "screenshot.png": {
+  "takenLocal": null,
+  "tzOffset": null,
+  "lat": null,
+  "lon": null,
+  "w": 1000,
+  "h": 700
+ }
+}
