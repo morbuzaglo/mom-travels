@@ -50,10 +50,22 @@ export async function readMeta(file) {
   return out;
 }
 
-async function toBitmap(blob) { return await createImageBitmap(blob, { imageOrientation: 'from-image' }); }
+// Safari/iOS can reject createImageBitmap with options (or not have it): fall back step by step to an <img> element, which every browser decodes with EXIF orientation applied
+async function toBitmap(blob) {
+  if (window.createImageBitmap) {
+    try { return await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch (_) { /* try without options */ }
+    try { return await createImageBitmap(blob); } catch (_) { /* try <img> */ }
+  }
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = new Image(); img.decoding = 'async'; img.src = url;
+    await (img.decode ? img.decode() : new Promise((res, rej) => { img.onload = res; img.onerror = rej; }));
+    return { width: img.naturalWidth, height: img.naturalHeight, img, close() { } };
+  } finally { setTimeout(() => URL.revokeObjectURL(url), 30000); }
+}
 function resize(bmp, max, q) {
   const k = Math.min(1, max / Math.max(bmp.width, bmp.height)), w = Math.max(1, Math.round(bmp.width * k)), h = Math.max(1, Math.round(bmp.height * k));
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, w, h);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(bmp.img || bmp, 0, 0, w, h);
   return new Promise(r => c.toBlob(b => r(b), 'image/jpeg', q));
 }
 
@@ -74,7 +86,7 @@ export async function importFiles(p, files, onProgress = () => { }) {
         try { const r = await window.heic2any({ blob: file, toType: 'image/jpeg', quality: 0.92 }); displayBlob = Array.isArray(r) ? r[0] : r; }
         catch (e) { failed.push({ name: file.name, reason: 'heic' }); continue; }
       }
-      let bmp; try { bmp = await toBitmap(displayBlob); } catch (e) { failed.push({ name: file.name, reason: 'decode' }); continue; }
+      let bmp; try { bmp = await toBitmap(displayBlob); } catch (e) { console.warn('decode failed', file.name, e); failed.push({ name: file.name, reason: 'decode' }); continue; }
       const id = uid('p');
       const preview = await resize(bmp, 1600, 0.86), thumb = await resize(bmp, 360, 0.8);
       await putBlob(p.id, id, 'orig', file);                                   // original is kept untouched
