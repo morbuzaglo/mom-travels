@@ -7,6 +7,7 @@ import { autoAssign, applyBulk, unconfirm, buildGroups, needsReview, FLAGS, FLAG
 import { generateBooklet } from './layouts.js';
 import { PLACES, findPlace } from './gazetteer.js';
 import { createDemo } from './demo.js';
+import { parseItinerary } from './itinerary.js';
 import { openEditor } from './editor.js';
 import { urlFor } from './render.js';
 
@@ -117,7 +118,7 @@ function segmentEditor(p, seg, onChange, onRemove) {
   if (seg.kind === 'cruise') {
     box.append(h('label', { class: 'f' }, 'ספינה'), shipPicker(seg, onChange));
     box.append(h('datalist', { id: dl }, PLACES.map(pl => h('option', { value: pl[0] }))));
-    box.append(h('div', { class: 'row' }, h('div', {}, h('label', { class: 'f' }, 'נמל יציאה (לא חובה)'), h('input', { type: 'text', list: dl, value: seg.embark, oninput: e => { seg.embark = e.target.value; onChange(); } })), h('div', {}, h('label', { class: 'f' }, 'נמל סיום (לא חובה)'), h('input', { type: 'text', list: dl, value: seg.disembark, oninput: e => { seg.disembark = e.target.value; onChange(); } }))));
+    box.append(h('div', { class: 'row' }, h('div', {}, h('label', { class: 'f' }, 'נמל יציאה (לא חובה)'), h('input', { type: 'text', list: dl, id: 'emb-' + seg.id, value: seg.embark, oninput: e => { seg.embark = e.target.value; onChange(); } })), h('div', {}, h('label', { class: 'f' }, 'נמל סיום (לא חובה)'), h('input', { type: 'text', list: dl, id: 'dis-' + seg.id, value: seg.disembark, oninput: e => { seg.disembark = e.target.value; onChange(); } }))));
     const ports = h('div', {}); const drawPorts = () => {
       ports.innerHTML = ''; ports.append(h('label', { class: 'f' }, 'עצירות בנמלים (לא חובה). רשמו תאריך ושם, ואם השם מוכר יתווספו גם קואורדינטות לציור המסלול'));
       seg.ports.forEach((pt, i) => ports.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, h('input', { type: 'date', value: pt.date, onchange: e => { pt.date = e.target.value; onChange(); } }),
@@ -125,6 +126,19 @@ function segmentEditor(p, seg, onChange, onRemove) {
         h('button', { class: 'btn sm danger', type: 'button', style: { flex: '0 0 auto' }, onclick: () => { seg.ports.splice(i, 1); drawPorts(); onChange(); } }, 'הסרה'))));
       ports.append(h('button', { class: 'btn sm', type: 'button', onclick: () => { seg.ports.push({ date: seg.dateFrom, name: '' }); drawPorts(); } }, 'הוספת עצירה'));
     }; drawPorts(); box.append(ports);
+    // itinerary from pasted text: nothing is guessed, the result stays editable above
+    const paste = h('textarea', { rows: 6, dir: 'auto', placeholder: 'הדביקו כאן את מסלול ההפלגה כפי שהוא מופיע באתר חברת השייט, בכרטיס או באפליקציה. למשל: Day 2 - Dec 2, 2025 / Messina Arrive 12:00 Depart 20:00', style: { width: '100%' } });
+    const msg = h('div', { class: 'small', style: { margin: '6px 0' } });
+    const q = encodeURIComponent(`${seg.ship ? seg.ship.name : ''} ${seg.dateFrom || ''} ${seg.dateTo || ''} itinerary day by day`.trim());
+    box.append(h('div', { class: 'notice' }, h('b', {}, 'מסלול אוטומטי מטקסט'), h('div', { class: 'small' }, 'חפשו את ההפלגה (הכפתור פותח חיפוש בגוגל), העתיקו את רשימת הימים והנמלים, הדביקו כאן ולחצו "קריאת המסלול". העצירות ייכנסו לרשימה למעלה וניתן לתקן כל אחת.'),
+      h('div', { class: 'row', style: { margin: '6px 0' } }, h('a', { class: 'btn sm', target: '_blank', rel: 'noopener', href: 'https://www.google.com/search?q=' + q }, 'חיפוש המסלול בגוגל')), paste,
+      h('button', { class: 'btn sm primary', type: 'button', onclick: () => {
+        const yr = +(seg.dateFrom || '').slice(0, 4) || new Date().getFullYear();
+        const r = parseItinerary(paste.value, { year: yr, dateFrom: seg.dateFrom, dateTo: seg.dateTo });
+        if (!r.count) { msg.textContent = 'לא זוהו ימים בטקסט. בכל יום צריך תאריך ושם נמל (או "At Sea").'; return; }
+        seg.ports = r.ports; if (r.embark) { seg.embark = r.embark; document.getElementById('emb-' + seg.id).value = r.embark; } if (r.disembark) { seg.disembark = r.disembark; document.getElementById('dis-' + seg.id).value = r.disembark; }
+        drawPorts(); onChange(); msg.textContent = `נקלטו ${r.ports.length} עצירות. ` + r.notes.join(' ') + (r.skipped.length ? ` שורות שלא נקראו: ${r.skipped.length}.` : '') + ' כדאי לבדוק מול המסלול הרשמי.';
+      } }, 'קריאת המסלול'), msg));
   }
   return box;
 }
