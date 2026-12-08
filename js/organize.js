@@ -5,7 +5,8 @@
 //  - on a cruise, the nearest coastal city from GPS is only a suggestion, never applied by itself;
 //  - every automatic result can be overridden, and an override (confirmed) is never touched by a re-run.
 import { sortKey } from './photos.js';
-import { nearestPlace, distKm, PLACES } from './gazetteer.js';
+import { nearestPlace, distKm, PLACES, cityOf } from './gazetteer.js';
+const cityName = n => (cityOf(n) || {}).he || n;      // port name -> the city a traveller knows
 import { addDays } from './util.js';
 
 export const FLAGS = {
@@ -50,9 +51,9 @@ export function autoAssign(p) {
     if (ph.lat == null) ph.flags.push('no-gps');
     if (seg && seg.kind === 'cruise') {
       const call = (seg.ports || []).find(x => x.date === date && x.name);
-      if (call) { a.place = call.name; a.placeSource = 'itinerary'; if (ph.lat != null && call.lat != null && distKm(ph.lat, ph.lon, call.lat, call.lon) > 60) ph.flags.push('gps-mismatch'); }
-      else if (date === seg.dateFrom && seg.embark) { a.place = seg.embark; a.placeSource = 'itinerary'; }
-      else if (date === seg.dateTo && seg.disembark) { a.place = seg.disembark; a.placeSource = 'itinerary'; }
+      if (call) { a.place = cityName(call.name); a.placeSource = 'itinerary'; if (ph.lat != null && call.lat != null && distKm(ph.lat, ph.lon, call.lat, call.lon) > 60) ph.flags.push('gps-mismatch'); }
+      else if (date === seg.dateFrom && seg.embark) { a.place = cityName(seg.embark); a.placeSource = 'itinerary'; }
+      else if (date === seg.dateTo && seg.disembark) { a.place = cityName(seg.disembark); a.placeSource = 'itinerary'; }
       else { a.place = 'בים'; a.placeSource = 'sea'; }
       if (sug && a.placeSource === 'sea') { ph.suggest = sug; ph.flags.push('cruise-gps-unconfirmed'); }
     } else if (sug) { a.place = sug.he; a.placeSource = 'gps-suggestion'; ph.suggest = sug; ph.flags.push('place-suggested'); }
@@ -99,10 +100,10 @@ export function buildGroups(p) {
 export function routePoints(p) {
   const pts = [];
   for (const s of p.segments || []) {
-    if (s.kind === 'cruise') for (const c of s.ports || []) if (c.lat != null) pts.push({ name: c.name, lat: c.lat, lon: c.lon, date: c.date });
+    if (s.kind === 'cruise') for (const c of s.ports || []) if (c.lat != null) { const cc = cityOf(c.name); const nm = cc ? cc.he : c.name; if (!pts.some(q => q.name === nm)) pts.push({ name: nm, lat: cc ? cc.lat : c.lat, lon: cc ? cc.lon : c.lon, date: c.date }); }
   }
   const segs = p.segments || [];
-  for (const s of segs) if (s.kind === 'cruise') for (const nm of [s.embark, s.disembark]) { const f = nm && PLACES.find(x => x[0] === nm); if (f && !pts.some(q => q.name === nm)) pts.push({ name: nm, lat: f[2], lon: f[3], date: nm === s.embark ? s.dateFrom : s.dateTo }); }
+  for (const s of segs) if (s.kind === 'cruise') for (const nm0 of [s.embark, s.disembark]) { const nm = cityName(nm0); const f = nm && PLACES.find(x => x[0] === nm); if (f && !pts.some(q => q.name === nm)) pts.push({ name: nm, lat: f[2], lon: f[3], date: nm0 === s.embark ? s.dateFrom : s.dateTo }); }
   for (const g of buildGroups(p)) {
     if (g.kind === 'sea' || g.kind === 'port' || !g.date) continue;
     const ph = g.photos.find(x => x.lat != null); if (!ph) continue;

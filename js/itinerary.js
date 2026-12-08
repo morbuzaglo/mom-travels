@@ -1,6 +1,6 @@
 // Reads a pasted day-by-day cruise itinerary (copied from the cruise line's site, a booking page, the MSC/NCL/RCI app, or an e-mail)
 // and turns it into { embark, disembark, ports:[{date,name,lat?,lon?,arrive?,depart?}] }. Nothing is invented: anything it cannot read is reported back.
-import { PLACES } from './gazetteer.js';
+import { PLACES, cityOf } from './gazetteer.js';
 
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
 const HE_MONTHS = { 'ינואר': 1, 'פברואר': 2, 'מרץ': 3, 'אפריל': 4, 'מאי': 5, 'יוני': 6, 'יולי': 7, 'אוגוסט': 8, 'ספטמבר': 9, 'אוקטובר': 10, 'נובמבר': 11, 'דצמבר': 12 };
@@ -26,7 +26,8 @@ function cleanName(raw) {
 function lookup(name) {
   const n = name.toLowerCase().replace(/\s*\(.*?\)\s*/g, ' ').trim();
   const hit = PLACES.find(p => p[1].toLowerCase() === n || p[0] === name) || PLACES.find(p => n.includes(p[1].toLowerCase()) && p[1].length > 4);
-  return hit ? { he: hit[0], en: hit[1], lat: hit[2], lon: hit[3] } : null;
+  const pl = hit ? { he: hit[0], en: hit[1], lat: hit[2], lon: hit[3] } : null;
+  return pl && cityOf(pl.he) || pl;                       // a port such as Civitavecchia becomes its city (Rome)
 }
 const times = s => { const t = [...s.matchAll(/(arrive|arrival|arr)\D{0,3}(\d{1,2}:\d{2})|(depart|departure|dep)\D{0,3}(\d{1,2}:\d{2})/gi)]; const o = {}; for (const m of t) { if (m[2]) o.arrive = m[2]; if (m[4]) o.depart = m[4]; } return o; };
 
