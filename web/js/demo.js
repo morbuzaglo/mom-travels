@@ -72,7 +72,7 @@ export async function createDemo(catalog, onProgress = () => { }) {
   const f1 = newSegment('flight'); f1.title = 'טיסה לברצלונה'; f1.dateFrom = '2026-09-11'; f1.dateTo = '2026-09-12';
   const c = newSegment('cruise'); c.title = 'הפלגה בים התיכון'; c.dateFrom = '2026-09-12'; c.dateTo = '2026-09-18'; c.ship = { slug: ship.slug, name: ship.name, line: ship.line };
   c.embark = 'ברצלונה'; c.disembark = 'ברצלונה';
-  c.ports = [{ date: '2026-09-13', name: 'מרסיי', lat: 43.2965, lon: 5.3698 }, { date: '2026-09-14', name: 'ג׳נואה', lat: 44.4056, lon: 8.9463 }, { date: '2026-09-15', name: 'רומא (צ׳יוויטבקיה)', lat: 42.0924, lon: 11.796 }, { date: '2026-09-17', name: 'פלמה דה מיורקה', lat: 39.5696, lon: 2.6502 }];
+  c.ports = [{ date: '2026-09-13', name: 'מרסיי', lat: 43.2965, lon: 5.3698 }, { date: '2026-09-14', name: 'ג׳נואה', lat: 44.4056, lon: 8.9463 }, { date: '2026-09-15', name: 'רומא', lat: 42.0924, lon: 11.796 }, { date: '2026-09-17', name: 'פלמה דה מיורקה', lat: 39.5696, lon: 2.6502 }];
   const land = newSegment('land'); land.title = 'יום אחרון בברצלונה'; land.dateFrom = '2026-09-18'; land.dateTo = '2026-09-19';
   p.segments = [f1, c, land];
   let i = 0;

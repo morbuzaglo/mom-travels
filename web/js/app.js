@@ -5,7 +5,7 @@ import { newProject, newSegment, PALETTES, KIND_HE, TYPE_HE } from './model.js';
 import { importFiles } from './photos.js';
 import { autoAssign, applyBulk, unconfirm, buildGroups, needsReview, FLAGS, FLAG_SHORT } from './organize.js';
 import { generateBooklet } from './layouts.js';
-import { PLACES, findPlace } from './gazetteer.js';
+import { PLACES, CITY_PLACES, findPlace, cityOf } from './gazetteer.js';
 import { createDemo } from './demo.js';
 import { parseItinerary } from './itinerary.js';
 import { openEditor } from './editor.js';
@@ -117,12 +117,12 @@ function segmentEditor(p, seg, onChange, onRemove) {
     h('button', { class: 'btn sm danger', type: 'button', style: { flex: '0 0 auto' }, onclick: onRemove }, 'הסרה')));
   if (seg.kind === 'cruise') {
     box.append(h('label', { class: 'f' }, 'ספינה'), shipPicker(seg, onChange));
-    box.append(h('datalist', { id: dl }, PLACES.map(pl => h('option', { value: pl[0] }))));
-    box.append(h('div', { class: 'row' }, h('div', {}, h('label', { class: 'f' }, 'נמל יציאה (לא חובה)'), h('input', { type: 'text', list: dl, id: 'emb-' + seg.id, value: seg.embark, oninput: e => { seg.embark = e.target.value; onChange(); } })), h('div', {}, h('label', { class: 'f' }, 'נמל סיום (לא חובה)'), h('input', { type: 'text', list: dl, id: 'dis-' + seg.id, value: seg.disembark, oninput: e => { seg.disembark = e.target.value; onChange(); } }))));
+    box.append(h('datalist', { id: dl }, CITY_PLACES.map(pl => h('option', { value: pl[0] }))));
+    box.append(h('div', { class: 'row' }, h('div', {}, h('label', { class: 'f' }, 'נמל יציאה (לא חובה)'), h('input', { type: 'text', list: dl, id: 'emb-' + seg.id, value: seg.embark, oninput: e => { seg.embark = e.target.value; onChange(); }, onchange: e => { const c = cityOf(e.target.value); if (c) { e.target.value = seg.embark = c.he; onChange(); } } })), h('div', {}, h('label', { class: 'f' }, 'נמל סיום (לא חובה)'), h('input', { type: 'text', list: dl, id: 'dis-' + seg.id, value: seg.disembark, oninput: e => { seg.disembark = e.target.value; onChange(); }, onchange: e => { const c = cityOf(e.target.value); if (c) { e.target.value = seg.disembark = c.he; onChange(); } } }))));
     const ports = h('div', {}); const drawPorts = () => {
       ports.innerHTML = ''; ports.append(h('label', { class: 'f' }, 'עצירות בנמלים (לא חובה). רשמו תאריך ושם, ואם השם מוכר יתווספו גם קואורדינטות לציור המסלול'));
       seg.ports.forEach((pt, i) => ports.append(h('div', { class: 'row', style: { marginBottom: '6px' } }, h('input', { type: 'date', value: pt.date, onchange: e => { pt.date = e.target.value; onChange(); } }),
-        h('input', { type: 'text', list: dl, value: pt.name, placeholder: 'שם הנמל', onchange: e => { pt.name = e.target.value; const f = findPlace(pt.name).find(x => x.he === pt.name); if (f) { pt.lat = f.lat; pt.lon = f.lon; } onChange(); } }),
+        h('input', { type: 'text', list: dl, value: pt.name, placeholder: 'שם הנמל', onchange: e => { const c = cityOf(e.target.value); if (c) e.target.value = c.he; pt.name = e.target.value; const f = findPlace(pt.name).find(x => x.he === pt.name); if (f) { pt.lat = f.lat; pt.lon = f.lon; } onChange(); } }),
         h('button', { class: 'btn sm danger', type: 'button', style: { flex: '0 0 auto' }, onclick: () => { seg.ports.splice(i, 1); drawPorts(); onChange(); } }, 'הסרה'))));
       ports.append(h('button', { class: 'btn sm', type: 'button', onclick: () => { seg.ports.push({ date: seg.dateFrom, name: '' }); drawPorts(); } }, 'הוספת עצירה'));
     }; drawPorts(); box.append(ports);
@@ -223,7 +223,7 @@ async function photosScreen(p) {
     const date = h('input', { type: 'date', min: p.dateFrom || undefined, max: p.dateTo || undefined }), segSel = h('select', {}, h('option', { value: '' }, 'לא לשנות מקטע'), p.segments.map(s => h('option', { value: s.id }, `${KIND_HE[s.kind]}: ${s.title || dateRange(s.dateFrom, s.dateTo)}`))), place = h('input', { type: 'text', list: dl, placeholder: 'מקום (לא לשנות אם ריק)' });
     const ports = p.segments.flatMap(s => (s.ports || []).map(x => x.name)).filter(Boolean);
     bulkBox.append(h('div', { class: 'bulk' }, h('b', {}, ids.length ? `${ids.length} תמונות מסומנות` : 'שיוך ידני: מסמנים תמונות (Shift לטווח), ואז קובעים תאריך, מקטע או מקום'),
-      h('datalist', { id: dl }, [...new Set([...ports, 'בים', ...PLACES.map(x => x[0])])].map(x => h('option', { value: x }))),
+      h('datalist', { id: dl }, [...new Set([...ports, 'בים', ...CITY_PLACES.map(x => x[0])])].map(x => h('option', { value: x }))),
       h('div', { class: 'row', style: { marginTop: '8px', alignItems: 'end' } }, h('div', {}, h('label', { class: 'f' }, 'תאריך'), date), h('div', {}, h('label', { class: 'f' }, 'מקטע'), segSel), h('div', {}, h('label', { class: 'f' }, 'מקום'), place),
         h('button', { class: 'btn brand', style: { flex: '0 0 auto' }, disabled: !ids.length, onclick: async () => { applyBulk(p, ids, { date: date.value || undefined, segmentId: segSel.value || undefined, place: place.value.trim() || undefined }); await save(); toast(`${ids.length} תמונות עודכנו`); redraw(); } }, 'החלה על המסומנות'),
         h('button', { class: 'btn', style: { flex: '0 0 auto' }, disabled: !ids.length, onclick: async () => { unconfirm(p, ids); autoAssign(p); await save(); redraw(); } }, 'חזרה לשיוך האוטומטי'))));

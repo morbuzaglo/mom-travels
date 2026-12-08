@@ -1,4 +1,6 @@
 // Page generators: cover, overview, route, ship profile (1 or 2 pages), photo spreads, closing page.
+import { cityOf } from './gazetteer.js';
+const cityName = n => (cityOf(n) || {}).he || n;
 // The photo collection sets the rhythm: orientation and resolution choose the layout; crops use object-fit cover (no stretching).
 import { PAGE, E, newPage, KIND_HE } from './model.js';
 import { buildGroups, routePoints } from './organize.js';
@@ -69,7 +71,7 @@ export function overview(p) {
     els.push(E.shape({ x: M, y, w: 4, h: 20, fill: s.kind === 'cruise' ? 'c2' : 'c1', radius: 2 }));
     const title = s.title || KIND_HE[s.kind];
     els.push(E.text({ x: M + 9, y: y - 1, w: PW - 2 * M - 9, h: 9, text: title, size: 15, weight: 700, color: 'c1', font: 'title' }));
-    const sub = [dateRange(s.dateFrom, s.dateTo), s.ship?.name ? `ספינה: ${s.ship.name}` : '', s.embark ? `יציאה מ${s.embark}` : '', s.disembark && s.disembark !== s.embark ? `סיום ב${s.disembark}` : ''].filter(Boolean).join(' · ');
+    const sub = [dateRange(s.dateFrom, s.dateTo), s.ship?.name ? `ספינה: ${s.ship.name}` : '', s.embark ? `יציאה מ${cityName(s.embark)}` : '', s.disembark && cityName(s.disembark) !== cityName(s.embark) ? `סיום ב${cityName(s.disembark)}` : ''].filter(Boolean).join(' · ');
     els.push(E.text({ x: M + 9, y: y + 9, w: PW - 2 * M - 9, h: 12, text: sub, size: 10.5, color: 'ink' }));
     y += 27;
   }

@@ -21,6 +21,13 @@ export const PLACES = [
   ['דובאי', 'Dubai', 25.2048, 55.2708], ['אבו דאבי', 'Abu Dhabi', 24.4539, 54.3773], ['קהיר', 'Cairo', 30.0444, 31.2357], ['בנגקוק', 'Bangkok', 13.7563, 100.5018],
   ['סינגפור', 'Singapore', 1.3521, 103.8198], ['טוקיו', 'Tokyo', 35.6762, 139.6503], ['הונג קונג', 'Hong Kong', 22.3193, 114.1694],
 ];
+// Booklet and route use the city a traveller knows, not the technical port name (Civitavecchia is "Rome", Piraeus is "Athens").
+export const PORT_CITY = { 'צ׳יוויטבקיה': 'רומא', 'פיראוס': 'אתונה', civitavecchia: 'Rome', piraeus: 'Athens' };
+export const CITY_PLACES = PLACES.filter(p => !(p[0] in PORT_CITY));        // for suggestion lists: port-only names are left out
+export function cityOf(name) {
+  const k = String(name || '').trim(); const to = PORT_CITY[k] || PORT_CITY[k.toLowerCase()]; if (!to) return null;
+  const f = PLACES.find(p => p[0] === to || p[1] === to); return f ? { he: f[0], en: f[1], lat: f[2], lon: f[3] } : null;
+}
 const R = 6371, rad = d => d * Math.PI / 180;
 export function distKm(a, b, c, d) {
   const dLat = rad(c - a), dLon = rad(d - b), x = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a)) * Math.cos(rad(c)) * Math.sin(dLon / 2) ** 2;
@@ -28,7 +35,7 @@ export function distKm(a, b, c, d) {
 }
 export function nearestPlace(lat, lon, maxKm = 40) {
   let best = null;
-  for (const [he, en, la, lo] of PLACES) { const k = distKm(lat, lon, la, lo); if (!best || k < best.km) best = { he, en, lat: la, lon: lo, km: k }; }
+  for (const [he, en, la, lo] of CITY_PLACES) { const k = distKm(lat, lon, la, lo); if (!best || k < best.km) best = { he, en, lat: la, lon: lo, km: k }; }
   return best && best.km <= maxKm ? best : null;
 }
 export const findPlace = q => { q = String(q || '').trim().toLowerCase(); if (!q) return []; return PLACES.filter(p => p[0].includes(q) || p[1].toLowerCase().includes(q)).map(([he, en, lat, lon]) => ({ he, en, lat, lon })); };
